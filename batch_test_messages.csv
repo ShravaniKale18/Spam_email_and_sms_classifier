@@ -1,0 +1,41 @@
+id,text,expected_label
+1,"URGENT! You have won a $1,000 Walmart Gift Card. Claim now at http://bit.ly/claim123",spam
+2,"Hey, are we still meeting for lunch at 12:30 PM today?",ham
+3,"Free msg: Claim your 500 free bonus points today by texting WIN to 80085",spam
+4,"Can you please send me the project documentation before the 3 PM meeting?",ham
+5,"CONGRATULATIONS! You have been selected for a free holiday trip to Bahamas. Call 1-800-555-SPAM now!",spam
+6,"Your package #US940291 has been delivered to your front door.",ham
+7,"Final Notice: Your tax refund of $450 is pending. Click here to confirm bank details: http://irs-refund-portal.link",spam
+8,"Dear customer, your bank balance is $4,250.00. Thank you for banking with us.",ham
+9,"Get low interest rate personal loans starting at 2.9% APR instantly. Apply today!",spam
+10,"Don't forget to buy milk and bread on your way home from work.",ham
+11,"Exclusive Deal! Get 85% off on luxury designer watches today only. Limited stock!",spam
+12,"Hi Mom, I arrived safely at the station. Will call you tonight after dinner.",ham
+13,"Your account has been suspended due to suspicious activity. Verify identity at http://secure-verify-login.link",spam
+14,"The quarterly financial report is ready. I have attached the PDF for your review.",ham
+15,"Act NOW to claim your FREE iPhone 15 Pro! Only 3 left in stock. Click to register.",spam
+16,"Happy Birthday! Wishing you a fantastic year ahead filled with joy and success.",ham
+17,"WINNER!! You are the lucky winner of our $5,000 sweepstakes lottery! Text CLAIM to 77100.",spam
+18,"Running 10 minutes late due to traffic. See you at the coffee shop soon!",ham
+19,"Discount Alert: Buy 1 Get 3 Free on all sneakers. Offer expires in 24 hours!",spam
+20,"Reminder: Your dentist appointment with Dr. Smith is tomorrow at 2:30 PM.",ham
+21,"Dear customer, your credit card loyalty reward points are expiring today. Redeem NOW!",spam
+22,"Thanks for your help with the presentation yesterday. I really appreciate it!",ham
+23,"You have (1) new urgent voicemail from the IRS. Call back immediately to avoid legal arrest.",spam
+24,"Meeting rescheduled to Friday at 2:00 PM. Please update your calendar accordingly.",ham
+25,"Crypto Alert: Earn 300% guaranteed return in 48 hours with automated Bitcoin trading. Sign up now!",spam
+26,"Hi Sarah, could you please review the pull request on GitHub when you get a chance?",ham
+27,"FedEx Notice: Parcel delivery attempt failed. Re-schedule delivery fee of $1.99 required at http://track-fedx.link",spam
+28,"Your Uber ride receipt: $18.45 for trip from Downtown to Airport. Thanks for riding!",ham
+29,"Congratulations! Your profile has been shortlisted for a work-from-home job paying $4,000/week.",spam
+30,"Flight confirmation: Delta Flight DL402 departs at 6:45 AM from Terminal 2, Gate B12.",ham
+31,"URGENT: Suspicious debit of $999.00 on your Visa card. Call fraud prevention immediately at 1-888-000-0192",spam
+32,"The team sprint retrospective notes are posted on the Notion workspace. Please add your feedback.",ham
+33,"Special promotion! Get a $250 Amazon shopping voucher by completing this 2-minute survey.",spam
+34,"Can we push our call back by 30 minutes? Something urgent just came up with the client.",ham
+35,"Netflix Notification: Payment failed for your monthly subscription. Update billing info to avoid account freeze.",spam
+36,"Your prescription at CVS Pharmacy is ready for pickup at the counter.",ham
+37,"CASH PRIZE GUARANTEED! Spin the wheel now to claim your cash award up to $10,000 instantly.",spam
+38,"Attached is the revised syllabus and reading list for the Machine Learning course.",ham
+39,"Limited time offer: Zero down payment on brand new luxury SUVs this weekend only. Visit dealer.",spam
+40,"See you tomorrow morning at the lab. Have a great evening!",ham

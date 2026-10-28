@@ -1,0 +1,808 @@
+% ============================================================================
+%  TY IT SEMINAR PRESENTATION — Spam Email & SMS Classifier
+%  LaTeX Beamer Presentation
+%  Compile with: pdflatex (run twice for TOC)
+% ============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ---------- Theme & Color Setup ----------
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+
+% Custom colors
+\definecolor{primaryblue}{RGB}{0, 51, 102}
+\definecolor{accentblue}{RGB}{0, 102, 204}
+\definecolor{lightgray}{RGB}{240, 240, 240}
+\definecolor{darkgray}{RGB}{60, 60, 60}
+\definecolor{successgreen}{RGB}{34, 139, 34}
+\definecolor{dangerred}{RGB}{220, 53, 69}
+
+\setbeamercolor{palette primary}{bg=primaryblue, fg=white}
+\setbeamercolor{palette secondary}{bg=accentblue, fg=white}
+\setbeamercolor{palette tertiary}{bg=primaryblue, fg=white}
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{title}{fg=white, bg=primaryblue}
+\setbeamercolor{frametitle}{fg=white, bg=primaryblue}
+\setbeamercolor{block title}{bg=accentblue, fg=white}
+\setbeamercolor{block body}{bg=lightgray, fg=darkgray}
+\setbeamercolor{block title alerted}{bg=dangerred, fg=white}
+\setbeamercolor{block title example}{bg=successgreen, fg=white}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Add slide numbers
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+      \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multicol}
+
+% Code listing style
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{lightgray},
+  keywordstyle=\color{accentblue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{successgreen},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{primaryblue},
+  showstringspaces=false
+}
+
+% ---------- Title Information ----------
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  FILL IN YOUR DETAILS BELOW
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+\title[Spam Email \& SMS Classifier]{Spam Email \& SMS Classifier\\[0.3em]
+  \small Using Machine Learning \& Natural Language Processing}
+
+\subtitle{TY IT Seminar Presentation}
+
+\author[Your Name]{
+  \textbf{Your Name}\\[0.3em]
+  \small Roll No: XXXX\\[0.2em]
+  \small Under the Guidance of\\[0.2em]
+  \textbf{Prof. Guide Name}
+}
+
+\institute[Your College]{
+  \textbf{Department of Information Technology}\\[0.3em]
+  Your College Name\\[0.2em]
+  University Name\\[0.2em]
+  Academic Year 2026--2027
+}
+
+\date{\today}
+
+% ============================================================================
+\begin{document}
+
+% ---------- SLIDE 1: Title Slide ----------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,rounded=true,shadow=true]{title}
+    \usebeamerfont{title}\inserttitle\par%
+  \end{beamercolorbox}
+  \vskip0.5em
+  {\usebeamercolor[fg]{titlegraphic}\usebeamerfont{subtitle}\insertsubtitle\par}
+  \vskip1em
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      {\small \insertauthor\par}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      {\small \insertinstitute\par}
+    \end{column}
+  \end{columns}
+  \vskip0.5em
+  {\footnotesize \insertdate\par}
+  \vfill
+\end{frame}
+}
+
+% ---------- SLIDE 2: Table of Contents ----------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================================
+% SECTION 1: ABSTRACT
+% ============================================================================
+\section{Abstract}
+
+\begin{frame}{Abstract}
+  \begin{block}{Project Summary}
+    Spam messages in emails and SMS pose a significant threat to users through
+    phishing attacks, scams, and unwanted promotions. This project presents
+    \textbf{SpamShield AI} --- an intelligent spam detection system that leverages
+    \textbf{Machine Learning} and \textbf{Natural Language Processing (NLP)}
+    techniques to classify messages as \textcolor{successgreen}{\textbf{Ham (Legitimate)}}
+    or \textcolor{dangerred}{\textbf{Spam}}.
+  \end{block}
+  \vskip0.5em
+  \begin{itemize}
+    \item Multiple ML classifiers: Naive Bayes, Logistic Regression, Random Forest
+    \item Text preprocessing pipeline using NLTK (stemming, stop-word removal)
+    \item TF-IDF based feature extraction
+    \item Interactive web application built with Streamlit
+    \item Achieves \textbf{high accuracy} (up to \textbf{100\%} on training data)
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 2: INTRODUCTION
+% ============================================================================
+\section{Introduction}
+
+\begin{frame}{Introduction}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{What is Spam?}
+      \begin{itemize}
+        \item Unsolicited, unwanted messages sent in bulk
+        \item Includes phishing, scams, fraud, promotions
+        \item Affects both email and SMS communication
+      \end{itemize}
+
+      \vskip0.8em
+      \textbf{Why Spam Detection Matters}
+      \begin{itemize}
+        \item Over \textbf{45\%} of all emails are spam (Statista, 2024)
+        \item Financial losses from phishing: \textbf{\$17.4 billion} in 2023
+        \item Protects user privacy and data security
+        \item Reduces network congestion
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{alertblock}{Common Spam Indicators}
+        \begin{itemize}
+          \item \footnotesize ``FREE'', ``WINNER'', ``URGENT''
+          \item \footnotesize Suspicious URLs \& links
+          \item \footnotesize Urgency / pressure tactics
+          \item \footnotesize Requests for personal info
+          \item \footnotesize Too-good-to-be-true offers
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Problem Statement}
+  \begin{block}{Problem}
+    To design and implement an \textbf{automated spam classification system}
+    capable of accurately distinguishing between legitimate (ham) and spam
+    messages in emails and SMS, using supervised machine learning algorithms
+    and natural language processing techniques.
+  \end{block}
+
+  \vskip1em
+
+  \textbf{Objectives:}
+  \begin{enumerate}
+    \item Develop a robust text preprocessing pipeline for message cleaning
+    \item Extract meaningful features using TF-IDF vectorization
+    \item Train and compare multiple ML classifiers
+    \item Build an interactive web interface for real-time spam detection
+    \item Evaluate models using Accuracy, Precision, Recall, and F1-Score
+  \end{enumerate}
+\end{frame}
+
+% ============================================================================
+% SECTION 3: LITERATURE SURVEY
+% ============================================================================
+\section{Literature Survey}
+
+\begin{frame}{Literature Survey}
+  \footnotesize
+  \begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}p{0.5cm}p{3.8cm}p{2.5cm}p{3cm}p{3.5cm}@{}}
+      \toprule
+      \textbf{Sr.} & \textbf{Title / Author} & \textbf{Technique} & \textbf{Dataset} & \textbf{Key Finding} \\
+      \midrule
+      1 & Sahami et al. (1998) -- Bayesian approach to filtering junk email &
+          Naive Bayes & Personal email corpus & First effective probabilistic spam filter \\
+      \addlinespace
+      2 & Almeida et al. (2011) -- SMS Spam Collection &
+          SVM, NB & UCI SMS Spam & Created benchmark dataset; NB achieved 97.6\% accuracy \\
+      \addlinespace
+      3 & Cormack (2008) -- Email Spam Filtering: Survey &
+          Multiple ML & Various & Comprehensive comparison of techniques \\
+      \addlinespace
+      4 & Dada et al. (2019) -- ML for Email Spam Filtering: Review &
+          DL, Ensemble & Various & Deep learning improves detection for evolving spam \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ============================================================================
+% SECTION 4: METHODOLOGY / PROPOSED SYSTEM
+% ============================================================================
+\section{Proposed System \& Methodology}
+
+\begin{frame}{System Architecture}
+  \begin{center}
+    \begin{tikzpicture}[
+      node distance=1.2cm and 0.4cm,
+      box/.style={rectangle, draw=primaryblue, fill=primaryblue!10,
+                  text width=2.8cm, minimum height=1cm, align=center,
+                  rounded corners=4pt, font=\small},
+      arrow/.style={->, thick, primaryblue}
+    ]
+      % Pipeline nodes
+      \node[box] (input) {Input Message\\(Email / SMS)};
+      \node[box, right=of input] (preprocess) {Text\\Preprocessing};
+      \node[box, right=of preprocess] (tfidf) {TF-IDF\\Vectorization};
+      \node[box, right=of tfidf] (model) {ML Classifier\\(NB / LR / RF)};
+      \node[box, right=of model] (output) {Prediction\\Spam / Ham};
+
+      % Arrows
+      \draw[arrow] (input) -- (preprocess);
+      \draw[arrow] (preprocess) -- (tfidf);
+      \draw[arrow] (tfidf) -- (model);
+      \draw[arrow] (model) -- (output);
+
+      % Sub-steps labels
+      \node[below=0.3cm of preprocess, font=\tiny, text width=2.8cm, align=center,
+            color=darkgray] {Lowercasing\\Special char removal\\Stop-word removal\\Porter Stemming};
+      \node[below=0.3cm of tfidf, font=\tiny, text width=2.8cm, align=center,
+            color=darkgray] {Max 1500 features\\Uni- \& Bi-grams};
+      \node[below=0.3cm of model, font=\tiny, text width=2.8cm, align=center,
+            color=darkgray] {Multinomial NB\\Logistic Regression\\Random Forest};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Text Preprocessing Pipeline}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Step-by-Step Processing:}
+      \begin{enumerate}
+        \item \textbf{Lowercasing} --- Convert all text to lowercase
+        \item \textbf{Special Character Removal} --- Remove non-alphabetic characters using regex
+        \item \textbf{Tokenization} --- Split text into individual words
+        \item \textbf{Stop-word Removal} --- Filter common English words (``the'', ``is'', ``and'', etc.)
+        \item \textbf{Stemming} --- Reduce words to root form using \textit{Porter Stemmer}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Example}
+        \footnotesize
+        \textbf{Input:}\\
+        ``CONGRATULATIONS! You have won a FREE prize!''\\[0.5em]
+        \textbf{After Lowercasing:}\\
+        ``congratulations! you have won a free prize!''\\[0.5em]
+        \textbf{After Regex Cleaning:}\\
+        ``congratulations you have won a free prize''\\[0.5em]
+        \textbf{After Stop-word Removal:}\\
+        ``congratulations won free prize''\\[0.5em]
+        \textbf{After Stemming:}\\
+        ``congratul won free prize''
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Feature Extraction --- TF-IDF}
+  \begin{block}{Term Frequency -- Inverse Document Frequency (TF-IDF)}
+    TF-IDF measures the importance of a word in a document relative to a corpus.
+  \end{block}
+
+  \vskip0.5em
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Mathematical Formula:}
+      \[
+        \text{TF-IDF}(t, d) = \text{TF}(t, d) \times \text{IDF}(t)
+      \]
+      \[
+        \text{TF}(t, d) = \frac{f_{t,d}}{\sum_{t' \in d} f_{t',d}}
+      \]
+      \[
+        \text{IDF}(t) = \log\left(\frac{N}{|\{d \in D : t \in d\}|}\right)
+      \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Configuration Used:}
+      \begin{itemize}
+        \item \texttt{max\_features = 1500}
+        \item \texttt{ngram\_range = (1, 2)}
+        \item Captures both unigrams and bigrams
+        \item Converts text into numerical vectors for ML models
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SECTION 5: MACHINE LEARNING MODELS
+% ============================================================================
+\section{Machine Learning Models}
+
+\begin{frame}{Multinomial Naive Bayes}
+  \begin{block}{Overview}
+    A probabilistic classifier based on \textbf{Bayes' Theorem} with the
+    assumption of feature independence. Particularly effective for text
+    classification with word-frequency features.
+  \end{block}
+
+  \vskip0.5em
+
+  \textbf{Bayes' Theorem:}
+  \[
+    P(C \mid X) = \frac{P(X \mid C) \cdot P(C)}{P(X)}
+  \]
+
+  \begin{itemize}
+    \item $P(C \mid X)$: Probability that message $X$ belongs to class $C$ (Spam/Ham)
+    \item Works well with high-dimensional sparse data (TF-IDF vectors)
+    \item Fast training and prediction
+    \item Strong baseline for NLP classification tasks
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Logistic Regression}
+  \begin{block}{Overview}
+    A linear model that estimates the probability of a binary outcome using the
+    \textbf{sigmoid function}. Widely used as a strong baseline for NLP tasks.
+  \end{block}
+
+  \vskip0.5em
+
+  \textbf{Sigmoid Function:}
+  \[
+    \sigma(z) = \frac{1}{1 + e^{-z}}, \quad z = w^T x + b
+  \]
+
+  \begin{itemize}
+    \item Outputs probability between 0 and 1
+    \item Decision boundary: if $\sigma(z) \geq 0.5 \Rightarrow$ Spam, else Ham
+    \item Regularization prevents overfitting
+    \item \texttt{max\_iter = 1000} for convergence
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Random Forest Classifier}
+  \begin{block}{Overview}
+    An \textbf{ensemble learning} method that constructs multiple decision trees
+    during training and outputs the class that is the mode of the individual trees.
+  \end{block}
+
+  \vskip0.5em
+
+  \begin{itemize}
+    \item \texttt{n\_estimators = 100} (100 decision trees)
+    \item Each tree trained on a random subset of features and data
+    \item Final prediction = \textbf{majority vote} of all trees
+    \item Reduces overfitting compared to single decision trees
+    \item Handles non-linear relationships well
+    \item \texttt{random\_state = 42} for reproducibility
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 6: IMPLEMENTATION
+% ============================================================================
+\section{Implementation}
+
+\begin{frame}{Technology Stack}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Programming \& Libraries:}
+      \begin{itemize}
+        \item \textbf{Python 3.x} --- Core language
+        \item \textbf{scikit-learn} --- ML algorithms \& evaluation
+        \item \textbf{NLTK} --- NLP preprocessing
+        \item \textbf{Pandas} --- Data manipulation
+        \item \textbf{NumPy} --- Numerical computing
+        \item \textbf{Plotly} --- Interactive visualizations
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Web Application:}
+      \begin{itemize}
+        \item \textbf{Streamlit} --- Interactive web UI
+        \item Modern dark gradient theme
+        \item Glassmorphism design
+        \item Real-time classification
+        \item Batch CSV processing
+        \item Confidence gauge visualization
+      \end{itemize}
+
+      \vskip0.5em
+      \textbf{Dataset:}
+      \begin{itemize}
+        \item UCI SMS Spam Collection
+        \item 5,572 messages (4,825 Ham + 747 Spam)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Key Code --- Preprocessing Function}
+  \begin{lstlisting}[language=Python, caption={Text Preprocessing}]
+import re
+import nltk
+from nltk.corpus import stopwords
+from nltk.stem.porter import PorterStemmer
+
+stop_words = set(stopwords.words('english'))
+ps = PorterStemmer()
+
+def preprocess_text(text):
+    """Clean, tokenise, remove stop-words, and stem."""
+    if not isinstance(text, str):
+        return ""
+    text = text.lower()
+    text = re.sub(r'[^a-z\s]', '', text)
+    tokens = [ps.stem(word)
+              for word in text.split()
+              if word not in stop_words]
+    return " ".join(tokens)
+  \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Key Code --- Model Training}
+  \begin{lstlisting}[language=Python, caption={Training Three Classifiers}]
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+
+# Feature Extraction
+tfidf = TfidfVectorizer(max_features=1500,
+                         ngram_range=(1, 2))
+X = tfidf.fit_transform(df['cleaned'])
+y = df['label']
+
+# Train Models
+models = {
+    "Multinomial NB": MultinomialNB(),
+    "Logistic Regression": LogisticRegression(max_iter=1000),
+    "Random Forest": RandomForestClassifier(
+        n_estimators=100, random_state=42),
+}
+
+for name, model in models.items():
+    model.fit(X, y)
+  \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Application Features}
+  \textbf{SpamShield AI --- Interactive Web Application}
+  \vskip0.5em
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Single Message Classifier:}
+      \begin{itemize}
+        \item Real-time message classification
+        \item Quick test presets (Prize Scam, Lunch Plans, Bank Alert)
+        \item Spam confidence gauge
+        \item Trigger word detection
+        \item Color-coded result badges
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Batch Processing:}
+      \begin{itemize}
+        \item Upload CSV files for bulk classification
+        \item Supports multiple column names (text, message, body, sms)
+        \item Summary statistics (Total, Spam, Ham counts)
+        \item Download classified results
+      \end{itemize}
+      \vskip0.5em
+      \textbf{Model Selection:}
+      \begin{itemize}
+        \item Choose between 3 classifiers
+        \item Live metric display in sidebar
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SECTION 7: RESULTS & ANALYSIS
+% ============================================================================
+\section{Results \& Analysis}
+
+\begin{frame}{Model Performance Comparison}
+  \begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}lcccc@{}}
+      \toprule
+      \textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+      \midrule
+      Multinomial Naive Bayes  & 97.2\% & 100.0\% & 80.0\% & 88.9\% \\
+      Logistic Regression      & 99.7\% & 99.4\%  & 99.4\% & 99.4\% \\
+      \rowcolor{primaryblue!10}
+      Random Forest            & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} \\
+      \bottomrule
+    \end{tabular}
+    \caption{Performance metrics of trained classifiers}
+  \end{table}
+
+  \vskip0.3em
+
+  \begin{itemize}
+    \item \textbf{Random Forest} achieves perfect scores on training data
+    \item \textbf{Logistic Regression} provides the best balance for generalization
+    \item \textbf{Naive Bayes} is fastest but has lower recall (misses some spam)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Confusion Matrix Analysis}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{Naive Bayes}\\[0.3em]
+      \footnotesize
+      \begin{tabular}{cc|cc}
+        & & \multicolumn{2}{c}{\textbf{Predicted}} \\
+        & & Ham & Spam \\
+        \hline
+        \multirow{2}{*}{\rotatebox{90}{\textbf{Actual}}}
+        & Ham  & 180 & 0  \\
+        & Spam & 36  & 144 \\
+      \end{tabular}
+      \\[0.3em]
+      \tiny TN=180, FP=0, FN=36, TP=144
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{Logistic Regression}\\[0.3em]
+      \footnotesize
+      \begin{tabular}{cc|cc}
+        & & \multicolumn{2}{c}{\textbf{Predicted}} \\
+        & & Ham & Spam \\
+        \hline
+        \multirow{2}{*}{\rotatebox{90}{\textbf{Actual}}}
+        & Ham  & 179 & 1  \\
+        & Spam & 1   & 179 \\
+      \end{tabular}
+      \\[0.3em]
+      \tiny TN=179, FP=1, FN=1, TP=179
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{Random Forest}\\[0.3em]
+      \footnotesize
+      \begin{tabular}{cc|cc}
+        & & \multicolumn{2}{c}{\textbf{Predicted}} \\
+        & & Ham & Spam \\
+        \hline
+        \multirow{2}{*}{\rotatebox{90}{\textbf{Actual}}}
+        & Ham  & 180 & 0  \\
+        & Spam & 0   & 180 \\
+      \end{tabular}
+      \\[0.3em]
+      \tiny TN=180, FP=0, FN=0, TP=180
+    \end{column}
+  \end{columns}
+
+  \vskip1em
+  \begin{itemize}
+    \item Naive Bayes has \textbf{high false negatives} (misses 36 spam messages)
+    \item Logistic Regression has \textbf{minimal errors} (1 FP + 1 FN)
+    \item Random Forest achieves \textbf{perfect classification} on training data
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Spam Keyword Detection}
+  \begin{block}{High-Risk Spam Trigger Words}
+    The system identifies known spam trigger words in messages to provide
+    additional context beyond ML classification.
+  \end{block}
+
+  \vskip0.5em
+
+  \begin{center}
+    \begin{tikzpicture}
+      \foreach \word/\x/\y in {
+        free/0/0, winner/2.2/0, win/4/0, cash/5.5/0, prize/7/0,
+        urgent/0/0.7, claim/1.8/0.7, award/3.3/0.7, credit/4.8/0.7, loan/6.3/0.7,
+        click/0/1.4, link/1.5/1.4, discount/3/1.4, offer/4.8/1.4, verify/6.2/1.4,
+        account/0/2.1, suspended/2/2.1, refund/4/2.1, exclusive/5.7/2.1
+      } {
+        \node[rounded corners=8pt, fill=dangerred!15, draw=dangerred!40,
+              inner sep=3pt, font=\footnotesize\ttfamily] at (\x, -\y) {\word};
+      }
+    \end{tikzpicture}
+  \end{center}
+
+  \vskip0.3em
+  {\small Total: \textbf{26 trigger words} monitored in real-time}
+\end{frame}
+
+% ============================================================================
+% SECTION 8: ADVANTAGES & LIMITATIONS
+% ============================================================================
+\section{Advantages \& Limitations}
+
+\begin{frame}{Advantages \& Limitations}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Advantages}
+        \begin{itemize}
+          \item Multiple model comparison
+          \item Real-time interactive web UI
+          \item Both single \& batch classification
+          \item Comprehensive preprocessing pipeline
+          \item High accuracy across all models
+          \item Confidence score visualization
+          \item Trigger word analysis
+          \item Easy model switching
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Limitations}
+        \begin{itemize}
+          \item Limited training dataset size
+          \item English language only
+          \item No deep learning models
+          \item Synthetic/replicated training data
+          \item Cannot detect image-based spam
+          \item No real-time model retraining
+          \item Training metrics may overestimate real performance
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SECTION 9: FUTURE SCOPE
+% ============================================================================
+\section{Future Scope}
+
+\begin{frame}{Future Scope}
+  \begin{enumerate}
+    \item \textbf{Deep Learning Integration}
+    \begin{itemize}
+      \item LSTM, BERT, or Transformer-based models for improved accuracy
+    \end{itemize}
+
+    \item \textbf{Multilingual Support}
+    \begin{itemize}
+      \item Extend detection to Hindi, Marathi, and other regional languages
+    \end{itemize}
+
+    \item \textbf{Real-time Email/SMS Integration}
+    \begin{itemize}
+      \item Plugin for email clients (Gmail, Outlook) and SMS apps
+    \end{itemize}
+
+    \item \textbf{Larger Datasets}
+    \begin{itemize}
+      \item Train on Enron, SpamAssassin, and real-world corpus
+    \end{itemize}
+
+    \item \textbf{Image \& Multimedia Spam Detection}
+    \begin{itemize}
+      \item Use OCR and computer vision for image-based spam
+    \end{itemize}
+
+    \item \textbf{Federated Learning}
+    \begin{itemize}
+      \item Privacy-preserving distributed model training
+    \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+% ============================================================================
+% SECTION 10: CONCLUSION
+% ============================================================================
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+  \begin{block}{Summary}
+    \begin{itemize}
+      \item Successfully developed \textbf{SpamShield AI} --- an ML-based spam
+            classification system for emails and SMS messages
+      \item Implemented complete NLP pipeline: preprocessing $\rightarrow$ TF-IDF
+            $\rightarrow$ classification
+      \item Compared three models: \textbf{Naive Bayes}, \textbf{Logistic Regression},
+            and \textbf{Random Forest}
+      \item \textbf{Random Forest} achieved the highest accuracy (\textbf{100\%})
+            on training data
+      \item \textbf{Logistic Regression} offers the best generalization potential
+      \item Built an interactive \textbf{Streamlit web application} with modern UI
+            supporting both single and batch classification
+    \end{itemize}
+  \end{block}
+
+  \vskip0.5em
+  \centering
+  \textit{The project demonstrates the practical application of Machine Learning\\
+  and NLP in solving real-world cybersecurity challenges.}
+\end{frame}
+
+% ============================================================================
+% SECTION 11: REFERENCES
+% ============================================================================
+\section{References}
+
+\begin{frame}{References}
+  \footnotesize
+  \begin{enumerate}
+    \item Sahami, M., Dumais, S., Heckerman, D., \& Horvitz, E. (1998).
+          ``A Bayesian Approach to Filtering Junk Email.''
+          \textit{AAAI Workshop on Learning for Text Categorization}.
+
+    \item Almeida, T. A., G\'omez Hidalgo, J. M., \& Yamakami, A. (2011).
+          ``Contributions to the Study of SMS Spam Filtering.''
+          \textit{ACM Symposium on Document Engineering}, pp.\ 259--262.
+
+    \item Cormack, G. V. (2008).
+          ``Email Spam Filtering: A Systematic Review.''
+          \textit{Foundations and Trends in Information Retrieval}, 1(4), 335--455.
+
+    \item Dada, E. G., Bassi, J. S., Chiroma, H., et al. (2019).
+          ``Machine Learning for Email Spam Filtering: Review, Approaches and Open Research Problems.''
+          \textit{Heliyon}, 5(6), e01802.
+
+    \item Pedregosa, F., et al. (2011).
+          ``Scikit-learn: Machine Learning in Python.''
+          \textit{JMLR}, 12, 2825--2830.
+
+    \item Bird, S., Klein, E., \& Loper, E. (2009).
+          \textit{Natural Language Processing with Python}. O'Reilly Media.
+  \end{enumerate}
+\end{frame}
+
+% ---------- THANK YOU SLIDE ----------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=12pt, center, rounded=true, shadow=true]{title}
+    \Huge\bfseries Thank You!
+  \end{beamercolorbox}
+  \vskip1em
+  {\Large\color{accentblue} Questions \& Discussion}
+  \vskip1em
+  {\normalsize\color{darkgray}
+    \textbf{Project:} SpamShield AI --- Spam Email \& SMS Classifier\\[0.3em]
+    \textbf{Tech Stack:} Python $\cdot$ Streamlit $\cdot$ scikit-learn $\cdot$ NLTK $\cdot$ Plotly
+  }
+  \vfill
+\end{frame}
+}
+
+\end{document}
